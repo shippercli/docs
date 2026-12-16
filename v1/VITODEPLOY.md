@@ -8,7 +8,7 @@ order: 32
 
 Deploy a Git-backed site that already exists in VitoDeploy. The provider checks the target before running the site's deployment script. It does not upload local changes.
 
-**Beta.** Tested with simulated responses based on the VitoDeploy 4.3.0 API. Live verification is pending.
+**Beta.** Integration tests run against VitoDeploy 4.3.0’s API in-process with SQLite. They cover planning, deployment, polling and status, plus read-only access, project scope, empty scripts and branch mismatches. SSH is simulated. Network transport and deployment to a live server remain unverified.
 
 ## Install the beta
 
