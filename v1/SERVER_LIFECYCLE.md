@@ -18,10 +18,12 @@ Server lifecycle support lets a profile:
 
 ## Example
 
+This example uses the [Ploi](/providers/ploi) `spec` fields.
+
 ```yaml
 projects:
   api:
-    provider: hosting
+    provider: ploi
     profiles:
       production:
         branch: main
@@ -29,7 +31,7 @@ projects:
         infrastructure:
           server:
             mode: existing
-            server_id: 1337
+            id: 1337
 
       preview:
         branch: "${GITHUB_HEAD_REF}"
@@ -37,19 +39,25 @@ projects:
         infrastructure:
           server:
             mode: create
-            name: "api-preview-${GITHUB_PR_NUMBER}"
             cleanup: destroy
+            spec:
+              name: "api-preview-${GITHUB_PR_NUMBER}"
+              credential: "42"
+              region: fra1
+              plan: vc2-1c-2gb
 ```
 
 ## Modes
 
 ### `existing`
 
-Reuse a known server.
+Reuse a known server. Set `infrastructure.server.id` to its provider identifier.
 
 ### `create`
 
-Provision a managed server for the environment.
+Provision a managed server for the environment. Describe the server under `infrastructure.server.spec`. Ploi requires `name`, `credential`, `region`, and `plan`. Other providers define their own `spec` fields.
+
+Shipper reads only `mode`, `id`, `cleanup`, `ttl`, and `spec` from the `server` block. It ignores other keys at that level.
 
 ## Cleanup Policies
 
