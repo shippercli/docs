@@ -1,12 +1,12 @@
 ---
-description: "What `shipper plan` previews, how to use it safely, and how to read create, reuse, and destroy intent."
+description: "What `shipper plan` previews, how to use it safely, and how to read create and reuse intent."
 section: "CLI Commands"
 order: 61
 ---
 
 # Plan
 
-`shipper plan` previews what Shipper expects to do.
+`shipper plan` previews what `shipper apply` expects to do. It does not preview `shipper destroy`.
 
 ## When to Run It
 
@@ -34,4 +34,4 @@ vendor/bin/shipper plan api --profile=production
 
 ## Failure Modes
 
-- misreading temporary resource ownership: review lifecycle docs before apply or destroy
+- misreading temporary resource ownership: review lifecycle docs before apply

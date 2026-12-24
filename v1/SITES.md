@@ -52,4 +52,4 @@ Source, deploy mode, root paths, and site settings vary by provider:
 
 - site exists but under unexpected provider state: check the provider page for lookup behavior and supported settings
 - relying on Git-based deployment where the provider uses another source model: confirm the provider workflow first
-- destroy removing more than expected: review [Plan](./PLAN.md) before destructive actions
+- destroy removing more than expected: plan does not list destroy actions, so review [Destroy](./DESTROY.md) and the provider's cleanup rules first
