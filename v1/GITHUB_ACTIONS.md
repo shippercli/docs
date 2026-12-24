@@ -29,9 +29,14 @@ Supported inputs:
 - `project`
 - `profile`
 - `force`
+- `release`, the release identifier for `rollback`
+- `lines`, the maximum number of `logs` lines
 - `providers` (required)
 - `cli-version`
 - `php-version`
+- `working-directory`, the directory that contains `shipper.yml`
+
+The action installs providers with Composer. cPanel and EasyPanel are on Packagist. For other providers, [register their Git repositories](https://github.com/shippercli/actions#readme) in a Composer home shared with the action, in an earlier step of the same job.
 
 Provider secrets vary by provider. Confirm the exact variable names on the provider page.
 

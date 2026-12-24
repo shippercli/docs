@@ -11,8 +11,10 @@ This page explains how the Shipper CLI is packaged and distributed.
 ## Distribution Modes
 
 - local development from source
-- downloadable binary releases
+- downloadable binary releases, which cannot load separately installed provider packages
 - reusable GitHub Action usage in CI
+
+To deploy, install the CLI and your provider in the same Composer project, or use the action. See [Getting Started](./getting-started.md).
 
 ## Local Build
 
