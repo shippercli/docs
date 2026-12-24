@@ -22,7 +22,7 @@ vendor/bin/shipper destroy api --profile=preview
 
 ## Review Before Running
 
-- review the target shown by `destroy` before confirming
+- review the target shown by `destroy` before confirming. It shows the provider, domain, and branch, but does not list each resource to remove
 - confirm whether server cleanup is `destroy`, `retain`, or `manual`
 - confirm whether preview databases and sites are uniquely scoped to the target environment
 

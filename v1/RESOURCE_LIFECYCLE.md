@@ -16,7 +16,7 @@ Checks that the requested resource configuration is coherent.
 
 ### Plan
 
-Shows whether resources are expected to be created, reused, updated, or destroyed.
+Shows whether `apply` expects to create, reuse, or update resources. It does not list what `destroy` removes.
 
 ### Apply
 
