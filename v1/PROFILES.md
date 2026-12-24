@@ -45,11 +45,11 @@ Environment-specific infrastructure behavior such as server reuse or provisionin
 ```yaml
 projects:
   api:
-    provider: hosting
+    provider: ploi
     databases:
       main:
-        name: "myapp_preview_${GITHUB_PR_NUMBER}"
-        user: "myapp_preview_${GITHUB_PR_NUMBER}"
+        name: "myapp_${DATABASE_SUFFIX}"
+        user: "myapp_${DATABASE_SUFFIX}"
         type: mysql
     profiles:
       production:
@@ -62,9 +62,15 @@ projects:
         infrastructure:
           server:
             mode: create
-            name: "api-preview-${GITHUB_PR_NUMBER}"
             cleanup: destroy
+            spec:
+              name: "api-preview-${GITHUB_PR_NUMBER}"
+              credential: "42"
+              region: fra1
+              plan: vc2-1c-2gb
 ```
+
+Every profile uses the project's database declarations. Export a different `DATABASE_SUFFIX` for each environment, such as `production` and `pr_123`, so that a preview does not share the production database.
 
 ## Related Capability Pages
 
