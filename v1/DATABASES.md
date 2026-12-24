@@ -13,6 +13,7 @@ This page explains how Shipper manages databases by environment.
 ```yaml
 projects:
   api:
+    provider: hosting
     databases:
       main:
         name: "myapp_production"
@@ -20,7 +21,11 @@ projects:
         type: mysql
     profiles:
       production:
+        branch: main
+        domain: "api.example.com"
 ```
+
+Replace `hosting` with your [provider name](./PROVIDERS.md). Give each profile its settings. Shipper ignores a profile with no settings.
 
 ## Fields
 
@@ -41,6 +46,7 @@ Database engine.
 ```yaml
 projects:
   api:
+    provider: hosting
     databases:
       main:
         name: "myapp_production"
@@ -52,13 +58,19 @@ projects:
         type: mysql
     profiles:
       production:
+        branch: main
+        domain: "api.example.com"
 ```
+
+With more than one database, Ploi, Forge, and EasyPanel also require `database_environment_prefixes`. The provider differences below explain this setting.
 
 ## Preview Pattern
 
 ```yaml
 name: "myapp_${PROJECT_NAME}_${PROFILE}_${GITHUB_PR_NUMBER}"
 ```
+
+Shipper replaces environment variables such as `${GITHUB_PR_NUMBER}` for every provider. Ploi, Forge, cPanel, and Coolify also replace `${PROJECT_NAME}` and `${PROFILE}`. EasyPanel does not, so export an environment variable for those parts of the name.
 
 ## Provider Differences
 
