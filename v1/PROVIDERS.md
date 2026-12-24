@@ -16,6 +16,8 @@ providers:
     api_key: "${HOSTING_API_KEY}"
 ```
 
+The key must be the name that the installed provider plugin registers: `ploi`, `forge`, `cpanel`, `easypanel`, `coolify`, `vitodeploy`, or `ftp`. `hosting` is a placeholder in these examples. Any other key fails validation with `Unknown provider`.
+
 Projects reference a provider by key:
 
 ```yaml
@@ -55,5 +57,6 @@ Check the [published provider verification matrix](https://github.com/shippercli
 
 ## Failure Modes
 
+- `Unknown provider: <name>`: use the registered plugin name and install its package with the CLI
 - wrong credential variable names: match the provider page exactly
 - using one provider config for a different provider plugin: keep keys and expectations aligned
