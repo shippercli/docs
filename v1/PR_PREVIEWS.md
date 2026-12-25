@@ -39,6 +39,8 @@ Replace `hosting` with a configured provider key and supply that provider's requ
 
 Check which resources your provider can create and remove. A PR-specific hostname identifies the preview route. Database and server isolation require their own supported configuration. A provider that can remove an owned preview site may still require manual cleanup of its database. Verify cleanup against a disposable preview before enabling it in production.
 
+Coolify 1.0.0 deploys a preview that sets `pull_request_id` through the application of the selected profile, which changes that application. Later versions create a separate application for each pull request. They build the branch from the configured repository, so pull requests from forks are not supported.
+
 ## Failure Modes
 
 - previews colliding on names: include PR-specific variables in domains and databases

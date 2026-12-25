@@ -60,6 +60,22 @@ projects:
 name: "myapp_${PROJECT_NAME}_${PROFILE}_${GITHUB_PR_NUMBER}"
 ```
 
+## Removing or Renaming a Database
+
+Removing a database from `shipper.yml`, or renaming it, does not delete its data. The provider keeps the database, and `shipper plan` lists it as kept. To let apply delete databases that are no longer declared, opt in on the provider:
+
+```yaml
+providers:
+  hosting:
+    reconcile_databases: true
+```
+
+`shipper plan` then lists each database that apply will delete with its data. Only databases that Shipper created for that exact project and profile qualify. This applies to the Coolify, EasyPanel, Forge, Ploi, and cPanel providers. FTP and VitoDeploy do not manage databases.
+
+Coolify 1.0.0 predates this option and deletes undeclared databases on every apply. Check the changelog of your installed provider version before removing or renaming a database.
+
+What `shipper destroy` removes still differs by provider. Review the provider's documentation before running it.
+
 ## Provider Differences
 
 Database creation and linking behavior vary by provider. Confirm support on the provider page.
