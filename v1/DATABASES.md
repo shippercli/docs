@@ -72,9 +72,11 @@ providers:
 
 `shipper plan` then lists each database that apply will delete with its data. Only databases that Shipper created for that exact project and profile qualify. This applies to the Coolify, EasyPanel, Forge, Ploi, and cPanel providers. FTP and VitoDeploy do not manage databases.
 
-Coolify 1.0.0 predates this option and deletes undeclared databases on every apply. Check the changelog of your installed provider version before removing or renaming a database.
+Coolify releases up to 1.0.9 predate this option and delete undeclared databases on every apply. Check the changelog of your installed provider version before removing or renaming a database.
 
-What `shipper destroy` removes still differs by provider. Review the provider's documentation before running it.
+`shipper destroy` deletes the declared databases that Shipper created, together with their data. Databases that are no longer declared follow the same `reconcile_databases` option, and adopted or manually created databases are never deleted. Ploi refuses to destroy a site while a database it must keep is still attached. Back up any data you still need first.
+
+Earlier releases differ: Forge up to 1.0.0 keeps every database on destroy, and EasyPanel up to 2.1.0 deletes only undeclared ones. Check the changelog or README of your installed provider version.
 
 ## Provider Differences
 

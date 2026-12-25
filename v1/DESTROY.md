@@ -24,6 +24,7 @@ vendor/bin/shipper destroy api --profile=preview
 
 - review the target shown by `destroy` before confirming
 - confirm whether server cleanup is `destroy`, `retain`, or `manual`
+- back up data you still need: databases that Shipper created for the profile are deleted with it (see [Databases](./DATABASES.md))
 - confirm whether preview databases and sites are uniquely scoped to the target environment
 
 ## Related Pages
